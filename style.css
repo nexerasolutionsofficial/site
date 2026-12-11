@@ -781,3 +781,33 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 #portfolioGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:stretch}#portfolioGrid .portfolio-item{background:#fff!important;color:#003b67;aspect-ratio:auto;min-width:0;min-height:0;width:100%;padding:16px;align-items:flex-start;justify-content:flex-start;text-align:left;gap:9px;border:1px solid #e1e9ef;border-radius:16px;box-shadow:0 6px 24px #00233e0b}#portfolioGrid .portfolio-item img{height:auto;aspect-ratio:4/3;object-fit:contain;background:#f5f7fa;transition:transform .25s}#portfolioGrid .portfolio-item:hover img{transform:scale(1.025)}#portfolioGrid .portfolio-item h3{color:#003b67;font-size:1.1rem;margin-top:4px}#portfolioGrid .industry{color:#526879}#portfolioGrid .concept-badge{position:static!important;order:2;font-size:10px;background:#edf5fa;color:#003b67}#portfolioGrid .portfolio-view{color:#b94d00;font-size:.85rem;font-weight:600;order:3}#portfolioGrid .portfolio-overlay{display:none}#portfolioGrid .portfolio-item:focus-visible{outline:3px solid #ff7015;outline-offset:3px}
 .video-teaser{border:1px solid #e0e8ef;border-radius:10px;overflow:hidden;background:#edf5fa;margin-bottom:12px;position:relative}.video-teaser a{display:block;position:relative;aspect-ratio:16/10;background:#00233e}.video-teaser video{width:100%;height:100%;object-fit:contain;display:block}.teaser-watch{position:absolute;bottom:8px;left:8px;background:#00233ee6;color:white;padding:5px 8px;border-radius:6px;font-size:11px}.teaser-toggle{position:absolute;right:8px;top:8px;background:white;border:1px solid #dbe5ec;border-radius:6px;padding:5px 8px;color:#003b67;cursor:pointer}.catalogue-card .video-teaser{margin:0;border-radius:0}.sample-carousel[data-key="cards"] img,.sample-carousel[data-key="profile"] img,.sample-carousel[data-key="performance"] img,.sample-carousel[data-key="google-reviews"] img,.sample-carousel[data-key="analysis"] img,.sample-carousel[data-key="website"] img,.sample-carousel[data-key="consulting"] img,.sample-carousel[data-key="onsite"] img{object-fit:cover}.sample-carousel:has(img[src*="/services/"]):not([data-key="instagram"]):not([data-key="catalogue"]) .sample-open{padding:0}
 @media(max-width:900px){#portfolioGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}@media(max-width:520px){#portfolioGrid{grid-template-columns:minmax(0,1fr)}.corporate-top .top-wa{margin-left:5px}}
+
+/* V3: keep mobile layout and fixed actions inside the viewport. */
+@media (max-width: 900px) {
+  html { overflow-x: clip; }
+  body { width: 100%; max-width: 100%; overflow-x: clip; }
+  .hero-grid, .video-grid, .about-grid, .onsite-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid > *, .video-grid > *, .about-grid > *, .onsite-grid > *, .contact-grid > *, .container > * { min-width: 0; }
+  .comparison-scroll { max-width: 100%; min-width: 0; }
+  .hero-visual { width: 100%; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 2.5rem 0 2.5rem; }
+  #video-intro { padding-top: 2rem; }
+  .hero-grid, .video-grid { gap: 2rem; }
+  .hero-card { padding: 1.5rem 1rem; }
+  .header-inner .brand-lockup { flex: 0 1 auto; min-width: 0; }
+  .full-brand { max-width: 100%; }
+  #mainNav { display: none; }
+  #hamburger { flex-shrink: 0; }
+  .corporate-top .container { flex-wrap: wrap; }
+  .floating-whatsapp, #backToTop { position: fixed; left: auto; margin: 0; right: calc(15px + env(safe-area-inset-right, 0px)); transform: none; }
+  .floating-whatsapp { width: 48px; height: 48px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .floating-whatsapp svg { width: 26px; height: 26px; }
+  .floating-whatsapp:hover { transform: none; }
+  .floating-whatsapp::after { display: none; }
+  #backToTop { width: 40px; height: 40px; bottom: calc(144px + env(safe-area-inset-bottom, 0px)); }
+  #mobileStickyBar { width: 100%; max-width: 100%; }
+  .sticky-btn { min-width: 0; font-size: .8rem; padding: .65rem .35rem; }
+  .services-grid, .catalogue-grid, .video-services-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); }
+}
